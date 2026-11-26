@@ -312,7 +312,7 @@ def _validate_dag_params(
                 errors.append(f"Missing required parameter: {param}")
             elif isinstance(value, str):
                 if value.lower() in ["true", "false"]:
-                    validated_params[param] = bool(value.lower())
+                    validated_params[param] = value.lower() == "true"
                 else:
                     errors.append(
                         f"Invalid {param}: {value}. Must be a boolean (true/false)."
